@@ -1,5 +1,8 @@
-/* Footer sempre in fondo alla pagina, anche quando la ricerca trova pochi libri */
+/* Tema scuro: sfondo e testo per tutta la pagina */
 body {
+	background-color: #221f1f;
+	color: #fff;
+	/* Footer sempre in fondo alla pagina */
 	min-height: 100vh;
 	display: flex;
 	flex-direction: column;
@@ -13,4 +16,26 @@ body {
 
 main {
 	flex: 1;
+}
+
+/* Navbar */
+.netflix-nav {
+	background-color: #221f1f;
+}
+
+.netflix-logo {
+	color: #e50914 !important;
+	font-weight: 900;
+	letter-spacing: 1px;
+}
+
+/* Footer: testo e link grigi */
+.netflix-footer,
+.netflix-footer a {
+	color: #808080;
+	text-decoration: none;
+}
+
+.netflix-footer a:hover {
+	color: #fff;
 }
