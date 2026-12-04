@@ -3,8 +3,15 @@ import { BsGrid3X3GapFill, BsGridFill } from 'react-icons/bs';
 
 const genres = ['Comedy', 'Drama', 'Thriller'];
 
-// Titolo "TV Shows", menu Genres e pulsanti della vista (attivi dalla tappa 3)
-const PageHeader = () => {
+// I due pulsanti della vista: 'large' = locandine grandi, 'small' = più piccole
+const viewButtons = [
+	{ view: 'large', label: 'Vista grande', Icon: BsGridFill },
+	{ view: 'small', label: 'Vista piccola', Icon: BsGrid3X3GapFill },
+];
+
+// Titolo "TV Shows", menu Genres e pulsanti della vista.
+// La vista attiva è bianca, l'altra grigia.
+const PageHeader = ({ view, onViewChange }) => {
 	return (
 		<div className='d-flex justify-content-between align-items-center my-4'>
 			<div className='d-flex align-items-center gap-4'>
@@ -27,12 +34,18 @@ const PageHeader = () => {
 				</Dropdown>
 			</div>
 			<div className='d-flex gap-2'>
-				<Button variant='link' className='text-light' aria-label='Vista grande'>
-					<BsGridFill />
-				</Button>
-				<Button variant='link' className='text-light' aria-label='Vista piccola'>
-					<BsGrid3X3GapFill />
-				</Button>
+				{viewButtons.map(({ view: buttonView, label, Icon }) => (
+					<Button
+						key={buttonView}
+						variant='link'
+						className={buttonView === view ? 'text-light' : 'text-secondary'}
+						aria-label={label}
+						aria-pressed={buttonView === view}
+						onClick={() => onViewChange(buttonView)}
+					>
+						<Icon />
+					</Button>
+				))}
 			</div>
 		</div>
 	);

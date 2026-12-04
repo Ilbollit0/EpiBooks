@@ -4,8 +4,16 @@ import { OMDB_KEY, checkOmdb, omdbUrl } from '../config';
 import Loading from './Loading';
 import ErrorAlert from './ErrorAlert';
 
-// Una riga di locandine: lo stesso componente si usa per ogni saga,
-// cambiano solo le props title (titolo della riga) e query (ricerca su OMDb)
+// Colonne per ogni vista (xs telefono ... lg desktop). Bootstrap arriva
+// al massimo a 6 colonne per riga (row-cols-6), per questo small = 6.
+// Mostro tanti film quante colonne su desktop, così resta una riga sola.
+const columns = {
+	large: { xs: 1, sm: 2, md: 3, lg: 4 },
+	small: { xs: 2, sm: 3, md: 4, lg: 6 },
+};
+
+// Una riga di locandine: lo stesso componente si usa per ogni saga e per
+// la ricerca. Props: title (titolo), query (ricerca su OMDb), view ('large'/'small')
 class Gallery extends Component {
 	state = {
 		movies: [],
@@ -16,10 +24,15 @@ class Gallery extends Component {
 	controller = null; // Per annullare la richiesta se il component viene smontato
 
 	getMovies = async () => {
-		// Controller nuovo a ogni fetch: in sviluppo StrictMode monta, smonta e
-		// rimonta il component, e un controller già annullato bloccherebbe la fetch
+		// Annullo l'eventuale ricerca precedente e ne creo una nuova: in sviluppo
+		// StrictMode monta, smonta e rimonta il component, e un controller già
+		// annullato bloccherebbe la fetch
+		this.controller?.abort();
 		this.controller = new AbortController();
 		const { signal } = this.controller;
+
+		this.setState({ isLoading: true, fetchError: null });
+
 		try {
 			const response = await fetch(omdbUrl({ s: this.props.query }), {
 				signal,
@@ -27,12 +40,9 @@ class Gallery extends Component {
 			// Niente controllo su response.ok: anche con chiave sbagliata (401)
 			// OMDb manda un JSON con il messaggio in Error, che checkOmdb lancia
 			const data = checkOmdb(await response.json());
-			// Tengo solo i film con la locandina e al massimo 6, come nella grafica
+			// Tengo solo i film con la locandina
 			this.setState({
-				movies: data.Search.filter((movie) => movie.Poster !== 'N/A').slice(
-					0,
-					6,
-				),
+				movies: data.Search.filter((movie) => movie.Poster !== 'N/A'),
 			});
 		} catch (err) {
 			if (err.name !== 'AbortError') this.setState({ fetchError: err.message });
@@ -45,12 +55,18 @@ class Gallery extends Component {
 		if (OMDB_KEY) this.getMovies();
 	}
 
+	// Nuova ricerca dalla navbar: stessa galleria, query diversa -> rifaccio la fetch
+	componentDidUpdate(prevProps) {
+		if (OMDB_KEY && prevProps.query !== this.props.query) this.getMovies();
+	}
+
 	componentWillUnmount() {
 		this.controller?.abort();
 	}
 
 	render() {
 		const { movies, isLoading, fetchError } = this.state;
+		const cols = columns[this.props.view];
 
 		return (
 			<section className='mb-4'>
@@ -62,8 +78,8 @@ class Gallery extends Component {
 				) : fetchError ? (
 					<ErrorAlert message={fetchError} />
 				) : (
-					<Row xs={2} sm={3} md={4} lg={6} className='g-2'>
-						{movies.map((movie) => (
+					<Row {...cols} className='g-2'>
+						{movies.slice(0, cols.lg).map((movie) => (
 							<Col key={movie.imdbID}>
 								<img
 									src={movie.Poster}
