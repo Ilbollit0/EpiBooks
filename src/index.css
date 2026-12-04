@@ -39,3 +39,14 @@ main {
 .netflix-footer a:hover {
 	color: #fff;
 }
+
+/* Locandine: tutte con le proporzioni 2:3 e un leggero zoom al passaggio del mouse */
+.poster {
+	aspect-ratio: 2 / 3;
+	object-fit: cover;
+	transition: transform 0.3s;
+}
+
+.poster:hover {
+	transform: scale(1.05);
+}

@@ -1,8 +1,8 @@
-# EpiBooks
+# EpiFilm
 
-Esercizio EPICODE FS0326 · React (W9): catalogo di libri fantasy con ricerca, filtro per prezzo, ordinamenti e recensioni.
+Progetto settimanale EPICODE FS0326 · React (W9D5): la pagina "TV Shows" di Netflix ricreata in React con React Bootstrap.
 
-Cliccando la copertina di un libro si apre una finestra modale (`Modal` di React Bootstrap) con le recensioni: si possono leggere (GET), aggiungere (POST) ed eliminare (DELETE) tramite le API di striveschool-api.
+Le gallerie (Harry Potter, Avengers, Star Wars) sono un unico componente `Gallery` riutilizzato: ognuna riceve il titolo e la ricerca tramite props e scarica i film da [OMDb](https://www.omdbapi.com/) in `componentDidMount`, con spinner durante il caricamento e messaggio in caso di errore.
 
 ## Avvio
 
@@ -13,9 +13,10 @@ npm run dev
 
 ## Variabili d'ambiente
 
-Copia `.env.example` in `.env` e inserisci il token, poi **riavvia** `npm run dev` (Vite legge `.env` solo all'avvio):
+Copia `.env.example` in `.env` e inserisci le chiavi, poi **riavvia** `npm run dev` (Vite legge `.env` solo all'avvio):
 
-- `VITE_API_TOKEN`: il tuo token personale di striveschool-api (https://striveschool-api.herokuapp.com/)
+- `VITE_OMDB_KEY`: la tua chiave gratuita di OMDb (https://www.omdbapi.com/apikey.aspx)
+- `VITE_API_TOKEN`: il tuo token personale di striveschool-api (https://striveschool-api.herokuapp.com/), per le recensioni
 
 Il file `.env` è nel `.gitignore`: non va mai caricato su Git.
 
