@@ -5,6 +5,7 @@ Progetto settimanale EPICODE FS0326 · React (W9D5): la pagina "TV Shows" di Net
 Le gallerie (Harry Potter, Avengers, Star Wars) sono un unico componente `Gallery` riutilizzato: ognuna riceve il titolo e la ricerca tramite props e scarica i film da [OMDb](https://www.omdbapi.com/) in `componentDidMount`, con spinner durante il caricamento e messaggio in caso di errore.
 
 - **Ricerca**: scrivi un titolo nella barra della navbar e premi Invio: in cima compare la galleria "Risultati per …" (Invio con la barra vuota la nasconde).
+- **Dettagli**: cliccando una locandina si apre una finestra modale con trama, anno, durata, genere, regia, cast e voto IMDb (OMDb con `i=` e `plot=full`).
 - **Vista**: i due pulsanti in alto a destra scelgono locandine grandi (4 per riga) o piccole (6 per riga, la vista iniziale).
 
 ## Avvio

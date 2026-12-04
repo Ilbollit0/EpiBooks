@@ -13,7 +13,8 @@ const columns = {
 };
 
 // Una riga di locandine: lo stesso componente si usa per ogni saga e per
-// la ricerca. Props: title (titolo), query (ricerca su OMDb), view ('large'/'small')
+// la ricerca. Props: title (titolo), query (ricerca su OMDb), view ('large'/'small'),
+// onSelect (clic su una locandina → apre i dettagli)
 class Gallery extends Component {
 	state = {
 		movies: [],
@@ -85,6 +86,8 @@ class Gallery extends Component {
 									src={movie.Poster}
 									alt={movie.Title}
 									className='poster img-fluid w-100'
+									role='button'
+									onClick={() => this.props.onSelect(movie)}
 								/>
 							</Col>
 						))}
