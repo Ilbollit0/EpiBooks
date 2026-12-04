@@ -1,6 +1,7 @@
 import { Component } from 'react';
 import { Alert, Button, Form, Spinner } from 'react-bootstrap';
 import { COMMENTS_URL, authHeaders } from '../config';
+import ErrorAlert from './ErrorAlert';
 
 const initialState = {
 	comment: '',
@@ -10,8 +11,9 @@ const initialState = {
 class AddComment extends Component {
 	state = {
 		review: initialState,
-		isLoading: false,
+		isLoading: false, // true durante la POST: evita invii doppi
 		fetchError: null,
+		sent: false, // true dopo un invio riuscito: mostra il messaggio di conferma
 	};
 
 	// Un solo handler: il name del campo è la chiave nello stato
@@ -28,7 +30,7 @@ class AddComment extends Component {
 	// POST: salva la nuova recensione
 	handleSubmit = async (e) => {
 		e.preventDefault();
-		this.setState({ isLoading: true, fetchError: null });
+		this.setState({ isLoading: true, fetchError: null, sent: false });
 		try {
 			const response = await fetch(COMMENTS_URL, {
 				method: 'POST',
@@ -45,7 +47,7 @@ class AddComment extends Component {
 			if (!response.ok) throw new Error(`HTTP ${response.status}`);
 			const newComment = await response.json();
 			this.props.onAdded(newComment); // Avvisa il padre (CommentArea)
-			this.setState({ review: initialState });
+			this.setState({ review: initialState, sent: true });
 		} catch (err) {
 			this.setState({ fetchError: err.message });
 		} finally {
@@ -54,7 +56,7 @@ class AddComment extends Component {
 	};
 
 	render() {
-		const { review, isLoading, fetchError } = this.state;
+		const { review, isLoading, fetchError, sent } = this.state;
 		const { asin } = this.props;
 
 		return (
@@ -101,10 +103,17 @@ class AddComment extends Component {
 						'Invia'
 					)}
 				</Button>
-				{fetchError && (
-					<Alert variant='danger' className='small mt-2'>
-						Recensione non salvata: {fetchError}
+				{sent && (
+					<Alert variant='success' className='small mt-2'>
+						Recensione inviata!
 					</Alert>
+				)}
+				{fetchError && (
+					<div className='mt-2'>
+						<ErrorAlert
+							message={`recensione non salvata (${fetchError})`}
+						/>
+					</div>
 				)}
 			</Form>
 		);

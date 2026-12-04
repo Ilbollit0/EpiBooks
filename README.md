@@ -1,16 +1,27 @@
-# React + Vite
+# EpiBooks
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Esercizio EPICODE FS0326 · React (W9): catalogo di libri fantasy con ricerca, filtro per prezzo, ordinamenti e recensioni.
 
-Currently, two official plugins are available:
+Cliccando la copertina di un libro si apre una finestra modale (`Modal` di React Bootstrap) con le recensioni: si possono leggere (GET), aggiungere (POST) ed eliminare (DELETE) tramite le API di striveschool-api.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Avvio
 
-## React Compiler
+```bash
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Variabili d'ambiente
 
-## Expanding the Oxlint configuration
+Copia `.env.example` in `.env` e inserisci il token, poi **riavvia** `npm run dev` (Vite legge `.env` solo all'avvio):
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- `VITE_API_TOKEN`: il tuo token personale di striveschool-api (https://striveschool-api.herokuapp.com/)
+
+Il file `.env` è nel `.gitignore`: non va mai caricato su Git.
+
+## Script
+
+- `npm run dev`: server di sviluppo su http://localhost:5173
+- `npm run build`: build di produzione in `dist/`
+- `npm run preview`: anteprima della build
+- `npm run lint`: controllo del codice con oxlint

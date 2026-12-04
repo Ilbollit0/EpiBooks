@@ -1,8 +1,9 @@
 import { Component } from 'react';
-import { Alert, Spinner } from 'react-bootstrap';
 import { COMMENTS_URL, TOKEN, authHeaders } from '../config';
 import CommentList from './CommentList';
 import AddComment from './AddComment';
+import Loading from './Loading';
+import ErrorAlert from './ErrorAlert';
 
 class CommentArea extends Component {
 	state = {
@@ -75,29 +76,19 @@ class CommentArea extends Component {
 
 		if (!TOKEN) {
 			return (
-				<Alert variant='warning' className='small'>
-					Token mancante: inseriscilo in .env e riavvia npm run dev
-				</Alert>
+				<ErrorAlert message='manca VITE_API_TOKEN nel file .env (poi riavvia npm run dev)' />
 			);
 		}
 
 		return (
-			<div className='mt-3'>
+			<div>
 				<h6>Recensioni</h6>
-				{isLoading && (
-					<div className='text-center my-2'>
-						<Spinner animation='border' size='sm' role='status'>
-							<span className='visually-hidden'>Caricamento...</span>
-						</Spinner>
-					</div>
-				)}
-				{fetchError && (
-					<Alert variant='danger' className='small'>
-						Errore: {fetchError}
-					</Alert>
-				)}
+				{isLoading && <Loading />}
+				{fetchError && <ErrorAlert message={fetchError} />}
 				{!isLoading && !fetchError && comments.length === 0 && (
-					<p className='small text-secondary'>Ancora nessuna recensione</p>
+					<p className='small text-secondary'>
+						Nessuna recensione: scrivi la prima!
+					</p>
 				)}
 				<CommentList
 					comments={comments}

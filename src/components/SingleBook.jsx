@@ -39,7 +39,15 @@ class SingleBook extends Component {
 				</Card>
 
 				{/* La modale compare solo per il libro selezionato */}
-				<Modal show={selected} onHide={this.closeReviews} centered>
+				{/* CommentArea viene montata all'apertura (componentDidMount → GET)
+				    e smontata alla chiusura (componentWillUnmount → abort della richiesta).
+				    scrollable: con tante recensioni scorre solo il contenuto della modale */}
+				<Modal
+					show={selected}
+					onHide={this.closeReviews}
+					centered
+					scrollable
+				>
 					<Modal.Header closeButton>
 						<Modal.Title className='fs-5'>{book.title}</Modal.Title>
 					</Modal.Header>
