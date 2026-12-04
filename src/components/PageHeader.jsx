@@ -9,13 +9,13 @@ const viewButtons = [
 	{ view: 'small', label: 'Vista piccola', Icon: BsGrid3X3GapFill },
 ];
 
-// Titolo "TV Shows", menu Genres e pulsanti della vista.
+// Titolo della pagina, menu Genres e pulsanti della vista.
 // La vista attiva è bianca, l'altra grigia.
-const PageHeader = ({ view, onViewChange }) => {
+const PageHeader = ({ title, view, onViewChange }) => {
 	return (
 		<div className='d-flex justify-content-between align-items-center my-4'>
 			<div className='d-flex align-items-center gap-4'>
-				<h1 className='h2 mb-0'>TV Shows</h1>
+				<h1 className='h2 mb-0'>{title}</h1>
 				<Dropdown data-bs-theme='dark'>
 					<Dropdown.Toggle
 						variant='outline-light'

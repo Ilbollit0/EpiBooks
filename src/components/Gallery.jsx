@@ -1,19 +1,11 @@
 import { Component } from 'react';
-import { Col, Row } from 'react-bootstrap';
 import { OMDB_KEY, checkOmdb, omdbUrl } from '../config';
 import Loading from './Loading';
 import ErrorAlert from './ErrorAlert';
+import MovieRow from './MovieRow';
 
-// Colonne per ogni vista (xs telefono ... lg desktop). Bootstrap arriva
-// al massimo a 6 colonne per riga (row-cols-6), per questo small = 6.
-// Mostro tanti film quante colonne su desktop, così resta una riga sola.
-const columns = {
-	large: { xs: 1, sm: 2, md: 3, lg: 4 },
-	small: { xs: 2, sm: 3, md: 4, lg: 6 },
-};
-
-// Una riga di locandine: lo stesso componente si usa per ogni saga e per
-// la ricerca. Props: title (titolo), query (ricerca su OMDb), view ('large'/'small'),
+// Scarica i film da OMDb e li mostra con MovieRow: lo stesso componente si usa
+// per ogni saga e per la ricerca. Props: title (titolo), query (ricerca su OMDb), view ('large'/'small'),
 // onSelect (clic su una locandina → apre i dettagli)
 class Gallery extends Component {
 	state = {
@@ -67,7 +59,6 @@ class Gallery extends Component {
 
 	render() {
 		const { movies, isLoading, fetchError } = this.state;
-		const cols = columns[this.props.view];
 
 		return (
 			<section className='mb-4'>
@@ -79,19 +70,12 @@ class Gallery extends Component {
 				) : fetchError ? (
 					<ErrorAlert message={fetchError} />
 				) : (
-					<Row {...cols} className='g-2'>
-						{movies.slice(0, cols.lg).map((movie) => (
-							<Col key={movie.imdbID}>
-								<img
-									src={movie.Poster}
-									alt={movie.Title}
-									className='poster img-fluid w-100'
-									role='button'
-									onClick={() => this.props.onSelect(movie)}
-								/>
-							</Col>
-						))}
-					</Row>
+					<MovieRow
+						movies={movies}
+						view={this.props.view}
+						onSelect={this.props.onSelect}
+						oneRow
+					/>
 				)}
 			</section>
 		);

@@ -6,6 +6,7 @@ Le gallerie (Harry Potter, Avengers, Star Wars) sono un unico componente `Galler
 
 - **Ricerca**: scrivi un titolo nella barra della navbar e premi Invio: in cima compare la galleria "Risultati per …" (Invio con la barra vuota la nasconde).
 - **Dettagli**: cliccando una locandina si apre una finestra modale con trama, anno, durata, genere, regia, cast e voto IMDb (OMDb con `i=` e `plot=full`).
+- **My List**: nella modale il pulsante "Aggiungi alla lista" / "Togli dalla lista" aggiunge o toglie il film dalla lista, salvata nel `localStorage` del browser; il link "My List" della navbar mostra i film salvati.
 - **Vista**: i due pulsanti in alto a destra scelgono locandine grandi (4 per riga) o piccole (6 per riga, la vista iniziale).
 
 ## Avvio

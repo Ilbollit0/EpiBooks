@@ -30,13 +30,14 @@ class MyNav extends Component {
 					</Navbar.Brand>
 					<Navbar.Toggle aria-controls='main-navbar' />
 					<Navbar.Collapse id='main-navbar'>
-						<Nav className='me-auto fw-bold'>
+						{/* activeKey = pagina attuale (evidenziata); onSelect = clic su un link */}
+						<Nav
+							className='me-auto fw-bold'
+							activeKey={this.props.page}
+							onSelect={this.props.onNavigate}
+						>
 							{links.map((link) => (
-								<Nav.Link
-									key={link}
-									href='#'
-									active={link === 'TV Shows'}
-								>
+								<Nav.Link key={link} eventKey={link}>
 									{link}
 								</Nav.Link>
 							))}
