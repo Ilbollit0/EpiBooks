@@ -50,3 +50,70 @@ main {
 .poster:hover {
 	transform: scale(1.05);
 }
+
+/* Modalità bambini: la classe kids-mode sul body la mette App (pulsante KIDS) */
+body.kids-mode {
+	background-color: #10375c;
+}
+
+.kids-mode .netflix-nav,
+.kids-mode .modal-content {
+	background-color: #1d5b8f;
+}
+
+.kids-mode .netflix-logo,
+.kids-mode h1,
+.kids-mode h2 {
+	color: #ff9f1c !important;
+}
+
+/* Locandine arrotondate: è questo che le fa sembrare "da bambini" */
+.kids-mode .poster {
+	border-radius: 1rem;
+}
+
+/* Pulsante KIDS acceso */
+.kids-toggle,
+.kids-toggle:hover {
+	background-color: #ff9f1c;
+	color: #10375c;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+/* Schermata "Chi vuole guardare?" */
+.profile-tile {
+	background: none;
+	border: 0;
+	color: #808080;
+	width: 100%;
+}
+
+.profile-tile:hover,
+.profile-tile:focus-visible {
+	color: #fff;
+}
+
+.profile-avatar {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	aspect-ratio: 1;
+	font-size: 3rem;
+	color: #fff;
+	border: 3px solid transparent;
+	border-radius: 0.25rem;
+}
+
+.profile-tile:hover .profile-avatar,
+.profile-tile:focus-visible .profile-avatar {
+	border-color: #fff;
+}
+
+.profile-add {
+	border-color: #808080;
+}
+
+.profile-form {
+	max-width: 20rem;
+}

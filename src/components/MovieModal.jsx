@@ -1,10 +1,13 @@
 import { Button, Modal } from 'react-bootstrap';
-import { FaCheck, FaPlus } from 'react-icons/fa';
+import { BsCheckLg, BsPlusLg } from 'react-icons/bs';
 import MovieDetails from './MovieDetails';
+import CommentArea from './CommentArea';
+import Trailer from './Trailer';
 
 // Modale del film cliccato. Props: movie (oppure null = chiusa), inMyList,
 // onHide (chiudi), onToggleMyList (aggiungi/togli da My List).
-// MovieDetails viene montato all'apertura (fetch) e smontato alla chiusura
+// MovieDetails, Trailer e CommentArea vengono montati all'apertura (fetch) e smontati alla chiusura.
+// Le recensioni usano l'imdbID del film come elementId nelle API di Strive
 const MovieModal = ({ movie, inMyList, onHide, onToggleMyList }) => {
 	return (
 		<Modal
@@ -22,6 +25,11 @@ const MovieModal = ({ movie, inMyList, onHide, onToggleMyList }) => {
 				<>
 					<Modal.Body>
 						<MovieDetails imdbID={movie.imdbID} />
+						<div className='mt-3'>
+							<Trailer imdbID={movie.imdbID} title={movie.Title} />
+						</div>
+						<hr />
+						<CommentArea elementId={movie.imdbID} />
 					</Modal.Body>
 					<Modal.Footer>
 						<Button
@@ -32,11 +40,11 @@ const MovieModal = ({ movie, inMyList, onHide, onToggleMyList }) => {
 						>
 							{inMyList ? (
 								<>
-									<FaCheck /> Togli dalla lista
+									<BsCheckLg /> Togli dalla lista
 								</>
 							) : (
 								<>
-									<FaPlus /> Aggiungi alla lista
+									<BsPlusLg /> Aggiungi alla lista
 								</>
 							)}
 						</Button>

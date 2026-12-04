@@ -41,7 +41,7 @@ class AddComment extends Component {
 				body: JSON.stringify({
 					comment: this.state.review.comment,
 					rate: Number(this.state.review.rate),
-					elementId: this.props.asin,
+					elementId: this.props.elementId,
 				}),
 			});
 			if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -57,11 +57,11 @@ class AddComment extends Component {
 
 	render() {
 		const { review, isLoading, fetchError, sent } = this.state;
-		const { asin } = this.props;
+		const { elementId } = this.props;
 
 		return (
 			<Form onSubmit={this.handleSubmit}>
-				<Form.Group className='mb-2' controlId={`comment-${asin}`}>
+				<Form.Group className='mb-2' controlId={`comment-${elementId}`}>
 					<Form.Label className='small'>La tua recensione</Form.Label>
 					<Form.Control
 						as='textarea'
@@ -73,7 +73,7 @@ class AddComment extends Component {
 						required
 					/>
 				</Form.Group>
-				<Form.Group className='mb-2' controlId={`rate-${asin}`}>
+				<Form.Group className='mb-2' controlId={`rate-${elementId}`}>
 					<Form.Label className='small'>Voto</Form.Label>
 					<Form.Select
 						size='sm'
@@ -88,7 +88,7 @@ class AddComment extends Component {
 						))}
 					</Form.Select>
 				</Form.Group>
-				<Button type='submit' size='sm' variant='dark' disabled={isLoading}>
+				<Button type='submit' size='sm' variant='outline-light' className='rounded-0' disabled={isLoading}>
 					{isLoading ? (
 						<>
 							<Spinner

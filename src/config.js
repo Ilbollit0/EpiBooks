@@ -1,7 +1,7 @@
 // Unico punto del progetto in cui si leggono URL e token.
 // Il token si inserisce nel file .env (vedi .env.example), mai nel codice.
 // Vite legge .env solo all'avvio: dopo averlo modificato riavvia npm run dev.
-// GET    COMMENTS_URL + asin -> recensioni di un libro
+// GET    COMMENTS_URL + imdbID -> recensioni di un film
 // POST   COMMENTS_URL        -> nuova recensione { comment, rate, elementId }
 // DELETE COMMENTS_URL + _id  -> elimina una recensione
 export const COMMENTS_URL =
@@ -25,5 +25,24 @@ export const omdbUrl = (params) =>
 // OMDb risponde 200 anche quando non trova nulla: l'errore è nel campo Response
 export const checkOmdb = (data) => {
 	if (data.Response === 'False') throw new Error(data.Error);
+	return data;
+};
+
+// TMDB (https://www.themoviedb.org/): serve solo per i trailer.
+// La chiave va in VITE_TMDB_KEY nel file .env
+// tmdbUrl('find/tt1201607', { external_source: 'imdb_id' })
+export const TMDB_URL = 'https://api.themoviedb.org/3/';
+
+export const TMDB_KEY = import.meta.env.VITE_TMDB_KEY;
+
+export const tmdbUrl = (path, params) =>
+	`${TMDB_URL}${path}?${new URLSearchParams({ api_key: TMDB_KEY, ...params })}`;
+
+// TMDB, a differenza di OMDb, usa gli status HTTP: in caso di errore
+// il messaggio è nel campo status_message
+export const checkTmdb = async (response) => {
+	const data = await response.json();
+	if (!response.ok)
+		throw new Error(data.status_message ?? `HTTP ${response.status}`);
 	return data;
 };

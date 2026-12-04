@@ -14,7 +14,7 @@ class CommentArea extends Component {
 
 	controller = null; // Per annullare la richiesta se il component viene smontato
 
-	// GET: recensioni del libro selezionato
+	// GET: recensioni del film aperto nella modale
 	getComments = async () => {
 		this.controller?.abort();
 		this.controller = new AbortController();
@@ -23,7 +23,7 @@ class CommentArea extends Component {
 		this.setState({ isLoading: true, fetchError: null });
 
 		try {
-			const response = await fetch(COMMENTS_URL + this.props.asin, {
+			const response = await fetch(COMMENTS_URL + this.props.elementId, {
 				headers: authHeaders(),
 				signal,
 			});
@@ -94,7 +94,7 @@ class CommentArea extends Component {
 					comments={comments}
 					onDelete={this.deleteComment}
 				/>
-				<AddComment asin={this.props.asin} onAdded={this.addComment} />
+				<AddComment elementId={this.props.elementId} onAdded={this.addComment} />
 			</div>
 		);
 	}

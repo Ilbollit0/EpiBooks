@@ -1,13 +1,13 @@
 import { Button, Col, Container, Row } from 'react-bootstrap';
-import { FaFacebook, FaInstagram, FaTwitter, FaYoutube } from 'react-icons/fa';
+import { BsFacebook, BsInstagram, BsTwitter, BsYoutube } from 'react-icons/bs';
 
 const currentYear = new Date().getFullYear();
 
 const socials = [
-	{ name: 'Facebook', Icon: FaFacebook },
-	{ name: 'Instagram', Icon: FaInstagram },
-	{ name: 'Twitter', Icon: FaTwitter },
-	{ name: 'YouTube', Icon: FaYoutube },
+	{ name: 'Facebook', Icon: BsFacebook },
+	{ name: 'Instagram', Icon: BsInstagram },
+	{ name: 'Twitter', Icon: BsTwitter },
+	{ name: 'YouTube', Icon: BsYoutube },
 ];
 
 // Le 4 colonne di link: ogni array interno è una colonna
